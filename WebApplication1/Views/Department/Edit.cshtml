@@ -1,0 +1,21 @@
+﻿@model BL.DTO.DepartmentResponse
+
+@{
+    ViewBag.Title = "Edit Department";
+}
+
+<h2>Edit Department</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.HiddenFor(m => m.id)
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.name)
+        @Html.TextBoxFor(m => m.name, new { @class = "form-control" })
+    </div>
+
+    <button type="submit" class="btn btn-success">Update</button>
+    @Html.ActionLink("Back to List", "Index")
+}
+

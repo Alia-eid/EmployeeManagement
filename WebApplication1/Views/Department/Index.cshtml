@@ -1,0 +1,31 @@
+﻿@model IEnumerable<BL.DTO.DepartmentResponse>
+
+
+@{
+    ViewBag.Title = "Departments";
+}
+
+<h2>Departments List</h2>
+
+<p>
+    @Html.ActionLink("Create New Department", "Create")
+</p>
+
+<table class="table table-bordered table-striped">
+    <tr>
+        <th>Name</th>
+        <th>Actions</th>
+    </tr>
+
+@foreach (var dept in Model)
+{
+    <tr>
+        <td>@dept.name</td>
+        <td>
+            @Html.ActionLink("Edit", "Edit", new { id = dept.id }) |
+            @Html.ActionLink("Details", "Details", new { id = dept.id }) |
+            @Html.ActionLink("Delete", "Delete", new { id = dept.id })
+        </td>
+    </tr>
+}
+</table>

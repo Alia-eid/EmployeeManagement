@@ -1,0 +1,25 @@
+﻿@model IEnumerable<BL.DTO.EmployeeResponse>
+
+<h2>Employees List</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var emp in Model)
+    {
+        <tr>
+            <td>@emp.Name</td>
+            <td>
+                <a asp-action="Details" asp-route-id="@emp.Id">Details</a> |
+                <a asp-action="Edit" asp-route-id="@emp.Id">Edit</a> |
+                <a asp-action="Delete" asp-route-id="@emp.Id">Delete</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
